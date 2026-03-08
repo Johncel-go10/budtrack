@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="budget-manifest.json">
+    <title>Budget Tracker</title>
+    <style>
+        :root { 
+            --bg: #f0f2f5; 
+            --primary: #2ecc71; 
+            --danger: #e74c3c; 
+            --dark: #222;
+        }
+
+            
+        body { 
+            background: var(--bg); 
+            font-family: 'Segoe UI', 
+            sans-serif; display: flex; 
+            justify-content: center; 
+            padding: 20px; 
+        }
+
+        .app-container { 
+            width: 100%; 
+            max-width: 375px; 
+            background: white; 
+            padding: 20px; 
+            border-radius: 15px; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        
+        .balance-box { 
+            background: var(--dark); 
+            color: white; 
+            padding: 20px; 
+            border-radius: 10px; 
+            text-align: center; 
+        }
+
+        .stats-container { 
+            display: flex; 
+            justify-content: space-around; 
+            margin: 15px 0; 
+            background: #fff; 
+            border: 1px solid #ddd; 
+            border-radius: 10px; 
+            padding: 10px; 
+        }
+
+        .stat-item { text-align: center; }
+        
+        input, select, button { 
+            width: 100%; 
+            padding: 12px; 
+            margin: 5px 0; 
+            border-radius: 8px; 
+            border: 1px solid #ddd; 
+            box-sizing: border-box; 
+        }
+        button { 
+            background: var(--primary); 
+            color: white; 
+            border: none; 
+            font-weight: bold; 
+            cursor: pointer; 
+        }
+
+        .history-item { 
+            display: flex; 
+            justify-content: space-between; 
+            padding: 10px; 
+            border-bottom: 1px solid #eee; }
+        
+        .income-text {
+            color: var(--primary); 
+            font-weight: bold; 
+        }
+
+        .expense-text { 
+            color: var(--danger);
+            font-weight: bold;
+        }
+    </style>
+    
+</head>
+<body>
+    <div class="app-container">
+        <div class="balance-box">
+            <small>Total Balance</small>
+            <h1 id="total-balance">₱0.00</h1>
+        </div>
+
+        <div class="stats-container">
+            <div class="stat-item">
+                <small>Income</small>
+                <div id="total-income" class="income-text">₱0.00</div>
+            </div>
+            <div class="stat-item">
+                <small>Expenses</small>
+                <div id="total-expense" class="expense-text">₱0.00</div>
+            </div>
+        </div>
+
+        <input type="text" id="desc" placeholder="What is this for?">
+        <input type="number" id="amount" placeholder="Amount (e.g., 100)">
+        <select id="type">
+            <option value="income">Add (Income)</option>
+            <option value="expense">Deduct (Expense)</option>
+        </select>
+        <button onclick="addTransaction()">Process Transaction</button>
+
+        <h3>History</h3>
+        <div id="history"></div>
+        <button onclick="clearAll()" style="background:#888; margin-top:20px;">Reset All Data</button>
+    </div>
+    <script src="budget.js"></script>
+</body>
+</html>
